@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tax deductible – UI mockup</title>
+<style>
+body{margin:0 auto;max-width:1100px;padding:24px;font-family:var(--font-sans,system-ui,-apple-system,sans-serif);color:var(--foreground,#171717);background:transparent}
+.note{color:var(--muted-foreground,#666);font-size:13px;margin:0 0 10px}
+h3{font-size:14px;margin:22px 0 8px;color:var(--foreground,#171717)}
+/* ---- fixed app palette, scoped to the mockup ---- */
+.mock{--bg:#f7f8f8;--panel:#fff;--panel-soft:#f1f5f2;--line:#dfe5e1;--line-strong:#c9d4cd;--text:#17201b;--muted:#647067;
+  --green:#315f45;--green-soft:#e5f0e9;--orange:#a9602f;--orange-soft:#f8eadf;--red:#a54848;--red-soft:#f7e5e5;--blue:#365f8d;--blue-soft:#e5edf7;
+  background:var(--bg);color:var(--text);padding:16px;border-radius:var(--radius,10px);border:1px solid var(--line);font-size:13px}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--panel-soft);border-bottom:1px solid var(--line)}
+.title{display:flex;align-items:center;gap:8px}.title h2{font-size:15px;margin:0}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.count{color:var(--muted);font-size:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 7px}
+.actions{display:flex;align-items:center;gap:10px}
+.text-btn{background:none;border:0;color:var(--muted);cursor:pointer;font-size:12px}
+.btn{border:1px solid var(--line-strong);background:#fff;border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.main{display:flex;align-items:center;gap:10px}
+select{font:inherit;font-size:12px;border-radius:7px;padding:3px 6px;border:1px solid var(--line-strong);background:#fff;color:var(--text)}
+.g-ess{background:var(--blue-soft);border-color:#b9cbe1;color:var(--blue)}
+.g-non{background:var(--orange-soft);border-color:#e6c4a8;color:var(--orange)}
+/* tax toggle (category) */
+.tax-toggle{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;border:1px dashed var(--line-strong);background:#fff;color:var(--muted)}
+.tax-toggle.on{background:var(--green);border:1px solid var(--green);color:#fff}
+/* tax select (subcategory) */
+.tax-sel.inherit-yes{background:#fff;border:1px dashed var(--green);color:var(--green)}
+.tax-sel.inherit-no{background:#fff;border:1px dashed var(--line-strong);color:var(--muted)}
+.tax-sel.yes{background:var(--green);border:1px solid var(--green);color:#fff}
+.tax-sel.no{background:var(--red-soft);border:1px solid #e3b9b9;color:var(--red)}
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--panel-soft);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.amt{text-align:right;font-variant-numeric:tabular-nums}.neg{color:var(--red)}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.pill{border-radius:999px;padding:2px 9px;font-size:11px;border:1px solid}
+.pill.g-ess,.pill.g-non{display:inline-block}
+.tax-cell{position:relative}
+.badge{display:inline-block;min-width:30px;text-align:center;border-radius:999px;padding:2px 9px;font-size:11px;cursor:pointer;border:1px solid transparent}
+.badge.inherit-yes{border:1px dashed var(--green);color:var(--green);background:#fff}
+.badge.inherit-no{color:var(--muted);border:1px dashed transparent}
+.badge.inherit-no:hover{border-color:var(--line-strong)}
+.badge.yes{background:var(--green);color:#fff}
+.badge.no{background:var(--red-soft);color:var(--red);border-color:#e3b9b9}
+.menu{position:absolute;z-index:5;top:30px;left:6px;background:#fff;border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 10px 28px rgb(23 32 27/14%);padding:4px;min-width:210px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 9px;border-radius:6px;font-size:12px;cursor:pointer;color:var(--text)}
+.menu button:hover{background:var(--panel-soft)}.menu button.cur{font-weight:600}
+.menu .src{font-size:11px;color:var(--muted);padding:4px 9px 6px;border-bottom:1px solid var(--line);margin-bottom:3px}
+.tip{position:absolute;z-index:4;top:-26px;left:0;white-space:nowrap;background:#17201b;color:#fff;font-size:11px;padding:3px 7px;border-radius:5px;pointer-events:none;display:none}
+.tax-cell:hover .tip{display:block}.tax-cell.open .tip{display:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
+</style></head><body>
+<h1 style="font-size:20px;margin:0 0 6px">Tax deductible – UI mockup</h1>
+<p class="note">可交互：点 Category 的开关、改 Sub-category 的下拉、点交易表 Tax 列的徽章，看继承结果怎么联动。</p>
+<div class="mock">
+  <h3 style="margin-top:0;color:#17201b">Categories 页面</h3>
+  <div id="cats"></div>
+  <h3 style="color:#17201b">Transactions 表</h3>
+  <table><thead><tr><th>Date</th><th>Description</th><th>Sub-category</th><th>Category</th><th>Group</th><th>Tax</th><th class="amt">Amount</th></tr></thead><tbody id="tx"></tbody></table>
+  <div class="legend">
+    <span><span class="badge yes">Yes</span> 明确设为可抵扣</span>
+    <span><span class="badge no">No</span> 明确设为不可抵扣（例外）</span>
+    <span><span class="badge inherit-yes">Yes</span> 继承得到可抵扣</span>
+    <span><span class="badge inherit-no">—</span> 继承得到不可抵扣</span>
+  </div>
+</div>
+<script>
+const cats=[{id:1,name:'Work',color:'#365f8d',tax:true},{id:2,name:'Meals',color:'#a9602f',tax:false},{id:3,name:'Home',color:'#315f45',tax:false}];
+const subs=[
+ {id:11,cat:1,name:'Software',group:'Essential',tax:null},
+ {id:12,cat:1,name:'Office supplies',group:'Essential',tax:null},
+ {id:13,cat:1,name:'Team lunches',group:'Non-essential',tax:false},
+ {id:21,cat:2,name:'Coffee',group:'Non-essential',tax:null},
+ {id:22,cat:2,name:'Client dinners',group:'Non-essential',tax:true},
+ {id:31,cat:3,name:'Internet',group:'Essential',tax:null}];
+const tx=[
+ {id:1,date:'03 Dec 2026',desc:'JETBRAINS ALL PRODUCTS',sub:11,amt:-289,tax:null},
+ {id:2,date:'05 Dec 2026',desc:'OFFICEWORKS SYDNEY',sub:12,amt:-64.5,tax:null},
+ {id:3,date:'06 Dec 2026',desc:'OFFICEWORKS — KIDS CRAFT',sub:12,amt:-22,tax:false},
+ {id:4,date:'08 Dec 2026',desc:'GRILL HOUSE — TEAM XMAS',sub:13,amt:-180,tax:null},
+ {id:5,date:'10 Dec 2026',desc:'ROCKPOOL — CLIENT ACME',sub:22,amt:-320,tax:null},
+ {id:6,date:'11 Dec 2026',desc:'SINGLE O COFFEE',sub:21,amt:-5.5,tax:null},
+ {id:7,date:'12 Dec 2026',desc:'TELSTRA HOME NBN',sub:31,amt:-89,tax:true}];
+const C=id=>cats.find(c=>c.id===id), S=id=>subs.find(s=>s.id===id);
+function resolveSub(s){ if(s.tax!==null) return {v:s.tax,src:'sub-category: '+s.name}; const c=C(s.cat); return {v:c.tax,src:'category: '+c.name}; }
+function resolveTx(t){ if(t.tax!==null) return {v:t.tax,src:'this transaction'}; return resolveSub(S(t.sub)); }
+const gcls=g=>g==='Essential'?'g-ess':'g-non';
+let openId=null;
+function render(){
+ document.getElementById('cats').innerHTML=cats.map(c=>{
+  const ss=subs.filter(s=>s.cat===c.id);
+  return `<div class="section"><div class="head"><div class="title"><span class="dot" style="background:${c.color}"></span><h2>${c.name}</h2><span class="count">${ss.length}</span></div>
+  <div class="actions"><span class="tax-toggle ${c.tax?'on':''}" onclick="togCat(${c.id})">${c.tax?'✓ ':''}Tax deductible</span><button class="text-btn">rename</button><button class="btn">+ sub-category</button></div></div>
+  ${ss.map(s=>{const r=resolveSub(s);const cls=s.tax===null?(r.v?'inherit-yes':'inherit-no'):(s.tax?'yes':'no');
+   return `<div class="row"><div class="main"><span class="dot" style="background:${c.color}"></span><strong>${s.name}</strong>
+   <select class="${gcls(s.group)}"><option>${s.group}</option></select>
+   <select class="tax-sel ${cls}" onchange="setSub(${s.id},this.value)">
+     <option value="inherit" ${s.tax===null?'selected':''}>Tax: Inherit · ${C(s.cat).tax?'Yes':'No'}</option>
+     <option value="yes" ${s.tax===true?'selected':''}>Tax: Deductible</option>
+     <option value="no" ${s.tax===false?'selected':''}>Tax: Not deductible</option></select></div>
+   <div class="actions"><button class="text-btn">rename</button><select><option>Move to...</option></select></div></div>`}).join('')}</div>`}).join('');
+ document.getElementById('tx').innerHTML=tx.map(t=>{const s=S(t.sub),c=C(s.cat),r=resolveTx(t);
+  const cls=t.tax===null?(r.v?'inherit-yes':'inherit-no'):(t.tax?'yes':'no');
+  const label=t.tax===null&&!r.v?'—':(r.v?'Yes':'No');
+  const tip=t.tax===null?`Inherited from ${r.src}`:'Set on this transaction';
+  const inh=resolveSub(s);
+  const menu=openId===t.id?`<div class="menu"><div class="src">Inherited value: ${inh.v?'Yes':'No'} (from ${inh.src})</div>
+   <button class="${t.tax===null?'cur':''}" onclick="setTx(${t.id},null)">${t.tax===null?'✓ ':''}Inherit (${inh.v?'Yes':'No'})</button>
+   <button class="${t.tax===true?'cur':''}" onclick="setTx(${t.id},true)">${t.tax===true?'✓ ':''}Deductible</button>
+   <button class="${t.tax===false?'cur':''}" onclick="setTx(${t.id},false)">${t.tax===false?'✓ ':''}Not deductible</button></div>`:'';
+  return `<tr><td>${t.date}</td><td>${t.desc}</td><td>${s.name}</td><td><span class="chip"><span class="dot" style="background:${c.color}"></span>${c.name}</span></td>
+  <td><span class="pill ${gcls(s.group)}">${s.group}</span></td>
+  <td class="tax-cell ${openId===t.id?'open':''}"><span class="tip">${tip}</span><span class="badge ${cls}" onclick="openMenu(event,${t.id})">${label}</span>${menu}</td>
+  <td class="amt neg">${t.amt.toLocaleString('en-AU',{style:'currency',currency:'AUD'})}</td></tr>`}).join('');
+}
+function togCat(id){C(id).tax=!C(id).tax;render()}
+function setSub(id,v){S(id).tax=v==='inherit'?null:v==='yes';render()}
+function setTx(id,v){tx.find(t=>t.id===id).tax=v;openId=null;render()}
+function openMenu(e,id){e.stopPropagation();openId=openId===id?null:id;render()}
+document.addEventListener('click',e=>{if(openId!==null&&!e.target.closest('.menu')){openId=null;render()}});
+render();
+</script></body></html>
