@@ -53,17 +53,18 @@ td{padding:8px 10px;border-bottom:1px solid var(--line)}tr:last-child td{border-
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
 </style></head><body>
 <h1 style="font-size:20px;margin:0 0 6px">Tax deductible – UI mockup</h1>
-<p class="note">可交互：点 Category 的开关、改 Sub-category 的下拉、点交易表 Tax 列的徽章，看继承结果怎么联动。</p>
+<p class="note">Each level can be marked tax deductible. Sub-categories and transactions default to <b>Inherit</b>; the nearest explicit value wins (transaction → sub-category → category → not deductible).</p>
+<p class="note">Interactive: toggle a category, change a sub-category's Tax dropdown, or click a badge in the Tax column to see how inheritance updates.</p>
 <div class="mock">
-  <h3 style="margin-top:0;color:#17201b">Categories 页面</h3>
+  <h3 style="margin-top:0;color:#17201b">Categories page</h3>
   <div id="cats"></div>
-  <h3 style="color:#17201b">Transactions 表</h3>
+  <h3 style="color:#17201b">Transactions table</h3>
   <table><thead><tr><th>Date</th><th>Description</th><th>Sub-category</th><th>Category</th><th>Group</th><th>Tax</th><th class="amt">Amount</th></tr></thead><tbody id="tx"></tbody></table>
   <div class="legend">
-    <span><span class="badge yes">Yes</span> 明确设为可抵扣</span>
-    <span><span class="badge no">No</span> 明确设为不可抵扣（例外）</span>
-    <span><span class="badge inherit-yes">Yes</span> 继承得到可抵扣</span>
-    <span><span class="badge inherit-no">—</span> 继承得到不可抵扣</span>
+    <span><span class="badge yes">Yes</span> Explicitly deductible</span>
+    <span><span class="badge no">No</span> Explicitly not deductible (exception)</span>
+    <span><span class="badge inherit-yes">Yes</span> Inherited: deductible</span>
+    <span><span class="badge inherit-no">—</span> Inherited: not deductible</span>
   </div>
 </div>
 <script>
